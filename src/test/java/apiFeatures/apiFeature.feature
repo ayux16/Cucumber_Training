@@ -12,9 +12,9 @@ Feature: Validating Place API's
     And "status" in response body is "OK"
     And "scope" in response body is "APP"
     And "status" in response body is "OK"
-    Examples:| name  | language | address |
-              | Kajol | french   |09182309 |
-              | Hinata| German   | 98765   |
-              | KJ    | SUTUTU   | 478764  |
-              | Hinata| German   | 98765   |
-              | KJ    | SUTUTU   | 478764  |
+    Examples:
+      | name   | language | address  |
+      | Kajol  | french   | 09182309 |
+      | Hinata | German   | 98765    |
+      | KJ     | SUTUTU   | 478764   |
+      | ayush     | huihuihiuo   | 91237901237   |

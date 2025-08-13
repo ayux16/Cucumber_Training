@@ -10,15 +10,18 @@ import java.io.*;
 import java.util.Properties;
 
 public class UTILS {
-    RequestSpecification request;
+    static RequestSpecification request;
     public RequestSpecification requestSpecificationsMethord() throws IOException {
-        PrintStream log=new PrintStream(new FileOutputStream("LoggingFile.txt"));
-        request= new RequestSpecBuilder().setBaseUri(getGlobalValues("baseUrl"))
-                .addQueryParam("key","qaclick123")
-                .addFilter(RequestLoggingFilter.logRequestTo(log))
-                .addFilter(ResponseLoggingFilter.logResponseTo(log))
-                .setContentType(ContentType.JSON)
-                .addHeader("Content-Type","application/json").build();
+        if(request==null) {
+            PrintStream log = new PrintStream(new FileOutputStream("LoggingFile.txt"));
+            request = new RequestSpecBuilder().setBaseUri(getGlobalValues("baseUrl"))
+                    .addQueryParam("key", "qaclick123")
+                    .addFilter(RequestLoggingFilter.logRequestTo(log))
+                    .addFilter(ResponseLoggingFilter.logResponseTo(log))
+                    .setContentType(ContentType.JSON)
+                    .addHeader("Content-Type", "application/json").build();
+            return request;
+        }
         return request;
     }
 
